@@ -42,27 +42,6 @@
 		"test-unit": "vitest run",
 		"test-unit:watch": "vitest watch"
 	},
-	"n8n": {
-		"n8nNodesApiVersion": 1,
-		"credentials": [
-			"dist/credentials/EvmQueryApi.credentials.js"
-		],
-		"nodes": [
-			"dist/nodes/evm-query/EvmQuery.node.js",
-			"dist/nodes/evm-query-trigger/EvmQueryTrigger.node.js"
-		]
-	},
-	"lint-staged": {
-		"{{src,test}/**/*,*}.{{t,j}s{,x},json{,5},md,y{,a}ml}": [
-			"prettier --write"
-		],
-		"{src/**/*,*}.{t,j}s{,x}": [
-			"eslint --fix"
-		]
-	},
-	"peerDependencies": {
-		"n8n-workflow": "*"
-	},
 	"devDependencies": {
 		"@abinnovision/eslint-config-base": "^3.2.2",
 		"@abinnovision/prettier-config": "^2.1.5",
@@ -79,9 +58,22 @@
 		"vitest": "^4.1.11",
 		"zod": "4.6.6"
 	},
+	"peerDependencies": {
+		"n8n-workflow": "*"
+	},
 	"publishConfig": {
 		"access": "public",
 		"npm": true,
 		"npmAccess": "public"
+	},
+	"n8n": {
+		"n8nNodesApiVersion": 1,
+		"credentials": [
+			"dist/credentials/EvmQueryApi.credentials.js"
+		],
+		"nodes": [
+			"dist/nodes/evm-query/EvmQuery.node.js",
+			"dist/nodes/evm-query-trigger/EvmQueryTrigger.node.js"
+		]
 	}
 }
