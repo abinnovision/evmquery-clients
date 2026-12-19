@@ -31,4 +31,4 @@ yarn test-unit                # Unit tests, builds first
 mise run setup-dev            # Install dependencies and git hooks
 ```
 
-Releases run through release-please (`release-please-config.json`). Commits follow the conventional commit format.
+Releases run through [tallyrelease](https://github.com/abinnovision/tallyrelease) (`tallyrelease.yaml`). Commits follow the conventional commit format.
