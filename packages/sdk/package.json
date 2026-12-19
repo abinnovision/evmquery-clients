@@ -53,14 +53,6 @@
 		"test-unit:watch": "vitest watch",
 		"typecheck": "tsc --noEmit"
 	},
-	"lint-staged": {
-		"{{src,test}/**/*,*}.{{t,j}s{,x},json{,5},md,y{,a}ml}": [
-			"prettier --write"
-		],
-		"{src/**/*,*}.{t,j}s{,x}": [
-			"eslint --fix"
-		]
-	},
 	"devDependencies": {
 		"@abinnovision/eslint-config-base": "^3.2.2",
 		"@abinnovision/prettier-config": "^2.1.5",

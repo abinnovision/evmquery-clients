@@ -22,7 +22,9 @@ LINK_PATH="${CUSTOM_DIR}/${PKG_NAME}"
 
 step() { printf '\n\033[1;34m==>\033[0m %s\n' "$*"; }
 info() { printf '    %s\n' "$*"; }
-fail() { printf '\n\033[1;31mERROR:\033[0m %s\n' "$*" >&2; exit 1; }
+fail() {
+	printf '\n\033[1;31mERROR:\033[0m %s\n' "$*" >&2; exit 1
+}
 
 step "Verifying prerequisites"
 
@@ -30,9 +32,9 @@ command -v yarn >/dev/null 2>&1 || fail "yarn is required — install via corepa
 info "yarn: $(yarn --version)"
 
 if command -v n8n >/dev/null 2>&1; then
-  info "n8n: $(n8n --version 2>/dev/null || echo 'unknown version')"
+	info "n8n: $(n8n --version 2>/dev/null || echo 'unknown version')"
 else
-  cat <<'EOF'
+	cat <<'EOF'
 
     n8n is not installed globally. Install it with one of:
       npm i -g n8n
@@ -58,19 +60,19 @@ step "Linking ${PKG_NAME} into ${CUSTOM_DIR}"
 mkdir -p "${CUSTOM_DIR}"
 
 if [[ -L "${LINK_PATH}" ]]; then
-  existing_target="$(readlink "${LINK_PATH}")"
-  if [[ "${existing_target}" == "${PKG_PATH}" ]]; then
-    info "Symlink already points at ${PKG_PATH} — nothing to do."
-  else
-    info "Replacing stale symlink (was → ${existing_target})."
-    rm "${LINK_PATH}"
-    ln -s "${PKG_PATH}" "${LINK_PATH}"
-  fi
+	existing_target="$(readlink "${LINK_PATH}")"
+	if [[ "${existing_target}" == "${PKG_PATH}" ]]; then
+		info "Symlink already points at ${PKG_PATH} — nothing to do."
+	else
+		info "Replacing stale symlink (was → ${existing_target})."
+		rm "${LINK_PATH}"
+		ln -s "${PKG_PATH}" "${LINK_PATH}"
+	fi
 elif [[ -e "${LINK_PATH}" ]]; then
-  fail "${LINK_PATH} exists and is not a symlink. Remove it manually if you want this script to manage it."
+	fail "${LINK_PATH} exists and is not a symlink. Remove it manually if you want this script to manage it."
 else
-  ln -s "${PKG_PATH}" "${LINK_PATH}"
-  info "Created symlink ${LINK_PATH} → ${PKG_PATH}"
+	ln -s "${PKG_PATH}" "${LINK_PATH}"
+	info "Created symlink ${LINK_PATH} → ${PKG_PATH}"
 fi
 
 printf '\n\033[1;32mSetup complete.\033[0m\n'

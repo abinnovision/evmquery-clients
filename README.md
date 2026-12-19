@@ -12,10 +12,10 @@ CEL expressions.
 
 ## Development
 
-Requires Node.js (see `.tool-versions`) and Yarn 4.
+Tools are pinned in `.config/mise.toml`.
 
 ```bash
-make install          # yarn install
+mise run setup-dev    # install dependencies and the git hooks
 yarn build            # turbo build across all packages
 yarn check            # lint + format check across all packages
 yarn test-unit        # run unit tests
